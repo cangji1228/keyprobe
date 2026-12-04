@@ -1,0 +1,22 @@
+max_workers: 5
+devices:
+  - id: huawei-p70-cn
+    manufacturer: huawei
+    udid: REPLACE_WITH_ADB_SERIAL
+    appium_url: http://mcloud.internal:4723
+    platform_version: "14"
+  - id: xiaomi-14-cn
+    manufacturer: xiaomi
+    udid: REPLACE_WITH_ADB_SERIAL
+    appium_url: http://mcloud.internal:4725
+    platform_version: "15"
+  - id: oppo-find-cn
+    manufacturer: oppo
+    udid: REPLACE_WITH_ADB_SERIAL
+    appium_url: http://mcloud.internal:4727
+    platform_version: "15"
+  - id: vivo-x-cn
+    manufacturer: vivo
+    udid: REPLACE_WITH_ADB_SERIAL
+    appium_url: http://mcloud.internal:4729
+    platform_version: "15"

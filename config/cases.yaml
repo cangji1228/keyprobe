@@ -1,0 +1,31 @@
+
+# demo
+# cases:
+  # - id: example-brand-search
+  #   keyword: "示例应用"
+  #   min_results: 3
+  #   allow_sponsored: false
+  #   expected_apps:
+  #     - title: "示例应用"
+  #       match: exact
+  #       developer: "示例公司"
+  #       max_rank: 3
+
+# 渠道投放验证。max_rank 是首页名次上限。第二次水印写「已安装」，和未安装的截图区分开。
+campaign:
+  package: com.sohu.sohuvideo
+  install_keyword: "搜狐视频"
+  app_title: "搜狐视频"
+  not_installed_label: "未安装搜狐视频APP"
+  installed_label: "已安装搜狐视频APP"
+  install_timeout: 300
+
+cases:
+  - id: search-following feed
+    keyword: "关注流"
+    min_results: 1
+    allow_sponsored: false
+    expected_apps:
+      - title: "搜狐视频"
+        match: contains
+        max_rank: 10

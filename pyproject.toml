@@ -1,0 +1,27 @@
+[project]
+name = "app-store-search-farm"
+version = "0.1.0"
+description = "Parallel real-device checks for OEM Android app-store search results"
+requires-python = ">=3.11"
+dependencies = [
+  "Appium-Python-Client>=4.5,<6",
+  "Pillow>=10,<13",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.8"]
+
+[project.scripts]
+store-farm = "store_farm.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

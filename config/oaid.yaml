@@ -1,0 +1,40 @@
+# 只走各厂商系统设置里的官方重置页，并用重置前后读到的 OAID 是否变化判断成功。
+# 不写标识、不改系统文件。OPPO、华为这台实验室没有真机，只记录公开路径，不会猜 Activity 去点。
+manufacturers:
+  xiaomi:
+    component: com.miui.securitycenter/com.miui.idprovider.ui.OAIDSettingsActivity
+    read_uri: content://com.miui.idprovider/oaid
+    read_field: uniform_id
+    reset_labels: ["重置虚拟身份ID"]
+    confirm_labels: ["确定", "重置"]
+    note: >
+      HyperOS 3 / Android 16（MIX Flip）上这个 Activity 已导出，adb 可以启动。
+      小米隐私政策中的路径是：设置 > 隐私保护 > 保护隐私 > 防追踪 > 虚拟身份ID > 重置虚拟身份ID。
+      核对时手机在锁屏，没有点击重置。
+  vivo:
+    component: com.android.settings/.Settings$AdAndPrivacyActivityForOsTwo
+    read_uri: content://com.vivo.vms.IdProvider/IdentifierId/OAID
+    read_field: value
+    reset_labels: ["重置广告标识符"]
+    confirm_labels: ["确定", "重置"]
+    note: >
+      OriginOS 6 / Android 16（V2547A）上广告与隐私页可以启动，系统文案里有「重置广告标识符」。
+      核对时手机在锁屏，没有点击重置。
+  oppo:
+    component: ""
+    read_uri: ""
+    read_field: value
+    reset_labels: ["重置设备标识符", "重置广告标识符"]
+    confirm_labels: ["确定", "重置"]
+    note: >
+      实验室没有 OPPO 真机，不能确认 Activity。公开路径是：设置 > 其他设置 > 设备与隐私 > 设备标识与广告 > 重置设备标识符。
+      接入真机并核对页面后再填写 component 和 read_uri。
+  huawei:
+    component: ""
+    read_uri: ""
+    read_field: value
+    reset_labels: ["重置广告标识符"]
+    confirm_labels: ["确定", "重置"]
+    note: >
+      实验室没有华为真机，不能确认 Activity。公开路径是：设置 > 隐私 > 广告与隐私 > 重置广告标识符。
+      接入真机并核对页面后再填写 component 和 read_uri。

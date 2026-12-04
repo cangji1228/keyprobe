@@ -1,0 +1,60 @@
+# 每个 selector 使用 Appium locator：id、accessibility_id、xpath、android_uiautomator。
+# package/activity 需要在目标 ROM 真机上通过 adb shell dumpsys window 确认。
+stores:
+  huawei:
+    package: com.huawei.appmarket
+    activity: null
+    search_box: {by: id, value: "REPLACE_WITH_RESOURCE_ID"}
+    search_submit: {by: android_uiautomator, value: 'new UiSelector().textContains("搜索")'}
+    result_cards: {by: id, value: "REPLACE_WITH_RESULT_CARD_ID"}
+    title: {by: id, value: "REPLACE_WITH_TITLE_ID"}
+    developer: {by: id, value: "REPLACE_WITH_DEVELOPER_ID"}
+    sponsored_badge: {by: id, value: "REPLACE_WITH_AD_BADGE_ID"}
+  xiaomi:
+    package: com.xiaomi.market
+    activity: ".ui.DefaultLauncherIcon"
+    # HyperOS 拒绝 UiAutomator 注入点击。商店注册了 mimarket://search，结果页仍是 SearchActivityPhone。
+    search_deeplink: "mimarket://search?q={keyword}"
+    search_box: {by: id, value: "android:id/input"}
+    search_submit: {by: android_uiautomator, value: 'new UiSelector().textContains("搜索")'}
+    result_cards: {by: id, value: "com.xiaomi.market:id/native_app_item_view"}
+    title: {by: id, value: "com.xiaomi.market:id/display_name"}
+    developer: {by: id, value: "REPLACE_WITH_DEVELOPER_ID"}
+    sponsored_badge: {by: id, value: "REPLACE_WITH_AD_BADGE_ID"}
+  oppo:
+    package: com.oppo.market
+    activity: null
+    search_box: {by: id, value: "REPLACE_WITH_RESOURCE_ID"}
+    search_submit: {by: android_uiautomator, value: 'new UiSelector().textContains("搜索")'}
+    result_cards: {by: id, value: "REPLACE_WITH_RESULT_CARD_ID"}
+    title: {by: id, value: "REPLACE_WITH_TITLE_ID"}
+    developer: {by: id, value: "REPLACE_WITH_DEVELOPER_ID"}
+    sponsored_badge: {by: id, value: "REPLACE_WITH_AD_BADGE_ID"}
+  vivo:
+    package: com.bbk.appstore
+    activity: ".ui.AppStore"
+    # 首页没有输入框。SearchActivity 未导出，只能点搜索栏进入；该机上 UiAutomator 点击会把服务打崩，改走 adb tap。
+    tap_via_adb: true
+    search_entry: {by: id, value: "com.bbk.appstore:id/search_title_layout"}
+    search_box: {by: id, value: "com.bbk.appstore:id/search_input"}
+    search_submit: {by: id, value: "com.bbk.appstore:id/search_box"}
+    # 首位大卡是 search_result_common_item_layout，其余行是 package_list_item_layout。
+    result_cards: {by: xpath, value: "//*[@resource-id='com.bbk.appstore:id/search_result_common_item_layout' or @resource-id='com.bbk.appstore:id/package_list_item_layout']"}
+    title: {by: id, value: "com.bbk.appstore:id/package_list_item_app_title"}
+    developer: {by: id, value: "REPLACE_WITH_DEVELOPER_ID"}
+    sponsored_badge: {by: id, value: "REPLACE_WITH_AD_BADGE_ID"}
+  samsung:
+    # 中国区 Galaxy Store（真机 SM-F9560 / 4.6.x）。包名不是 com.samsung.android.app.spp。
+    package: com.sec.android.app.samsungapps
+    activity: .SamsungAppsMainActivity
+    # 首页无输入框，先点中国区搜索栏进入 SearchResultActivity。
+    search_entry: {by: id, value: "com.sec.android.app.samsungapps:id/actionbar_mainpage_searchframe_china"}
+    search_box: {by: id, value: "com.sec.android.app.samsungapps:id/search_src_text"}
+    # 无独立搜索按钮；输入后按回车提交。
+    search_submit_keycode: 66
+    # 自然结果有两种行：search_list_item_container（标题 pname）与 chart_list_item_root（标题 list_item_name）。
+    result_cards: {by: xpath, value: "//*[@resource-id='com.sec.android.app.samsungapps:id/search_list_item_container' or @resource-id='com.sec.android.app.samsungapps:id/chart_list_item_root']"}
+    title: {by: xpath, value: "//*[@resource-id='com.sec.android.app.samsungapps:id/layout_list_itemly_centerly_pname' or @resource-id='com.sec.android.app.samsungapps:id/list_item_name']"}
+    developer: {by: id, value: "REPLACE_WITH_DEVELOPER_ID"}
+    # 底部推荐区标题旁广告标；自然结果行内未见独立推广角标。
+    sponsored_badge: {by: id, value: "com.sec.android.app.samsungapps:id/search_ad_title_ad_tag"}

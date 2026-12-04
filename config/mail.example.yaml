@@ -1,0 +1,12 @@
+# QQ 邮箱 SMTP。password 填授权码，不是 QQ 登录密码。
+# 获取：QQ 邮箱 → 设置 → 账号 → POP3/IMAP/SMTP 服务 → 开启 → 生成授权码。
+# username 和 sender 都填完整邮箱，例如 12345678@qq.com。
+# 复制为 config/mail.yaml。授权码不要提交到仓库。
+host: smtp.qq.com
+port: 465
+ssl: true
+starttls: false
+username: ""
+password: ""
+sender: ""
+to: []
