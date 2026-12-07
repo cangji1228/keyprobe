@@ -1,0 +1,13 @@
+{
+  "device_id": "samsung",
+  "manufacturer": "samsung",
+  "case_id": "not-installed/search-following feed",
+  "status": "error",
+  "message": "WebDriverException: Message: Device RFCXC0BBJVV was not in the list of connected devices\nStacktrace:\nUnknownError: Device RFCXC0BBJVV was not in the list of connected devices\n    at getResponseForW3CError (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/errors.js:663:36)\n    at buildErrorResponse (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/route-handler.js:305:12)\n    at asyncHandler (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/route-handler.js:107:41)\n    at async newSessionHandler (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/route-handler.js:120:20)\nThe above error is caused by\nError: Device RFCXC0BBJVV was not in the list of connected devices\n    at Object.errorWithException (file:///usr/local/lib/node_modules/appium/node_modules/@appium/support/build/lib/logging.js:29:57)\n    at AndroidUiautomator2Driver.getDeviceInfoFromCaps (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/device/common.js:37:32)\n    at async AndroidUiautomator2Driver.createSession (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/build/lib/driver.js:217:38)\n    at async AppiumDriver.createSession (file:///usr/local/lib/node_modules/appium/build/lib/appium.js:233:40)\n    at async runWithCommandTimeout.restart (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n    at async runWithCommandTimeout (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n    at async runCommandPromise (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n    at async AppiumDriver.executeCommand (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:112:15)\n    at async defaultBehavior (file:///usr/local/lib/node_modules/appium/build/lib/appium.js:516:24)\n    at async AppiumDriver.executeWrappedCommand (file:///usr/local/lib/node_modules/appium/build/lib/appium.js:620:22)",
+  "results": [],
+  "artifacts": {
+    "screenshot": "artifacts/20261203-182603/samsung/not-installed/search-following feed/screen.png",
+    "page_source": "artifacts/20261203-182603/samsung/not-installed/search-following feed/page.xml"
+  },
+  "retries": 0
+}

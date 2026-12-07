@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: app-store-search-farm
+Version: 0.1.0
+Summary: Parallel real-device checks for OEM Android app-store search results
+Requires-Python: >=3.11
+Requires-Dist: Appium-Python-Client<6,>=4.5
+Requires-Dist: Pillow<13,>=10
+Requires-Dist: PyYAML<7,>=6
+Provides-Extra: dev
+Requires-Dist: pytest<9,>=8; extra == "dev"
+Requires-Dist: ruff>=0.8; extra == "dev"

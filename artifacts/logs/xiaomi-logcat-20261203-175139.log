@@ -1,0 +1,2 @@
+--------- beginning of system
+12-03 17:51:44.090 I/ActivityManager( 2522): unbindService com.android.server.am.ActiveServices@fb6e227 conn=android.os.BinderProxy@4ce9f2 callingPid=25081

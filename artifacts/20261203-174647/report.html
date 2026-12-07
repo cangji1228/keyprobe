@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><title>Store farm report</title><h1>Store farm report</h1><p>Total 2 · passed 1 · failed 0 · errors 1</p><table border=1 cellpadding=6><tr><th>Device</th><th>Case</th><th>Status</th><th>Detail</th></tr><tr><td>xiaomi</td><td>not-installed/search-following feed</td><td>error</td><td>WebDriverException: Message: Could not proxy command to the remote server. Original error: socket hang up
+Stacktrace:
+UnknownError: Could not proxy command to the remote server. Original error: socket hang up
+    at ProxyRequestError.getActualError (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/errors.js:535:16)
+    at UIA2Proxy.command (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/wd-proxy/proxy.js:251:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async AndroidUiautomator2Driver.doFindElementOrEls (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/build/lib/commands/find.js:22:13)
+    at async doFind (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:19:23)
+    at async wrappedCondFn (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/timeout.js:159:16)
+    at async waitForCondition (file:///usr/local/lib/node_modules/appium/node_modules/asyncbox/build/lib/time/wait-for-condition.js:29:24)
+    at async AndroidUiautomator2Driver.implicitWaitForCondition (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/timeout.js:161:12)
+    at async AndroidUiautomator2Driver.findElOrEls (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:40:9)
+    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)</td></tr><tr><td>xiaomi</td><td>installed/search-following feed</td><td>passed</td><td>ok</td></tr></table>

@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-03",
+  "devices": [
+    {
+      "device_id": "samsung",
+      "status": "failed",
+      "phases": [
+        {
+          "phase": "connect",
+          "status": "failed",
+          "message": "手机连接失败，请手动连接手机后测试",
+          "retries": 2
+        }
+      ],
+      "screenshots": [],
+      "order": [
+        "not-installed",
+        "installed"
+      ]
+    },
+    {
+      "device_id": "xiaomi",
+      "status": "passed",
+      "phases": [
+        {
+          "phase": "connect",
+          "status": "passed",
+          "message": "已连接"
+        },
+        {
+          "phase": "precheck",
+          "status": "passed",
+          "message": "未安装"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-183949/xiaomi/not-installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "install",
+          "status": "passed",
+          "message": "installed com.sohu.sohuvideo"
+        },
+        {
+          "phase": "installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-183949/xiaomi/installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-183949/xiaomi/not-installed/search-following feed/screen.png",
+        "artifacts/20261203-183949/xiaomi/installed/search-following feed/screen.png"
+      ],
+      "order": [
+        "not-installed",
+        "installed"
+      ]
+    }
+  ],
+  "oaid": [],
+  "mail": [
+    {
+      "device_id": "-",
+      "action": "mail",
+      "status": "passed",
+      "message": "sent 2026-12-03渠道“关注流”测试结果",
+      "retries": 0
+    }
+  ]
+}

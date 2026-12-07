@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Store farm report</title><h1>Store farm report</h1><p>Total 3 · passed 2 · failed 0 · errors 1</p><table border=1 cellpadding=6><tr><th>Device</th><th>Case</th><th>Status</th><th>Detail</th></tr><tr><td>samsung</td><td>not-installed/search-following feed</td><td>error</td><td>WebDriverException: Message: Device RFCXC0BBJVV was not in the list of connected devices
+Stacktrace:
+UnknownError: Device RFCXC0BBJVV was not in the list of connected devices
+    at getResponseForW3CError (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/errors.js:663:36)
+    at buildErrorResponse (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/route-handler.js:305:12)
+    at asyncHandler (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/route-handler.js:107:41)
+    at async newSessionHandler (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/route-handler.js:120:20)
+The above error is caused by
+Error: Device RFCXC0BBJVV was not in the list of connected devices
+    at Object.errorWithException (file:///usr/local/lib/node_modules/appium/node_modules/@appium/support/build/lib/logging.js:29:57)
+    at AndroidUiautomator2Driver.getDeviceInfoFromCaps (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/device/common.js:37:32)
+    at async AndroidUiautomator2Driver.createSession (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/build/lib/driver.js:217:38)
+    at async AppiumDriver.createSession (file:///usr/local/lib/node_modules/appium/build/lib/appium.js:233:40)
+    at async runWithCommandTimeout.restart (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)
+    at async runWithCommandTimeout (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)
+    at async runCommandPromise (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)
+    at async AppiumDriver.executeCommand (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:112:15)
+    at async defaultBehavior (file:///usr/local/lib/node_modules/appium/build/lib/appium.js:516:24)
+    at async AppiumDriver.executeWrappedCommand (file:///usr/local/lib/node_modules/appium/build/lib/appium.js:620:22)</td></tr><tr><td>xiaomi</td><td>installed/search-following feed</td><td>passed</td><td>ok</td></tr><tr><td>xiaomi</td><td>not-installed/search-following feed</td><td>passed</td><td>ok</td></tr></table>

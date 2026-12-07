@@ -1,0 +1,6 @@
+{
+  "device_id": "vivo",
+  "action": "install",
+  "status": "error",
+  "message": "RuntimeError: error: device '10AG8E0AYL003KR' not found"
+}

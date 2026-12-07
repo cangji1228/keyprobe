@@ -1,0 +1,6 @@
+{
+  "device_id": "vivo",
+  "action": "install",
+  "status": "error",
+  "message": "RuntimeError: search entry not on screen: com.bbk.appstore:id/search_title_layout"
+}

@@ -1,0 +1,68 @@
+{
+  "device_id": "xiaomi",
+  "manufacturer": "xiaomi",
+  "case_id": "installed/search-following feed",
+  "status": "passed",
+  "message": "ok",
+  "results": [
+    {
+      "rank": 1,
+      "title": "搜狐视频-2026关注流国风盛典",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 2,
+      "title": "他趣-主动就有故事",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 3,
+      "title": "番茄畅听",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 4,
+      "title": "咪咕视频-上咪咕看NBA",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 5,
+      "title": "红果免费漫剧",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 6,
+      "title": "爱聊",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 7,
+      "title": "百度-AI智能搜索",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 8,
+      "title": "起点读书-看小说漫画读听书神器",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 9,
+      "title": "蚂蚁财富",
+      "developer": "",
+      "sponsored": false
+    }
+  ],
+  "artifacts": {
+    "screenshot": "artifacts/20261203-183949/xiaomi/installed/search-following feed/screen.png",
+    "page_source": "artifacts/20261203-183949/xiaomi/installed/search-following feed/page.xml"
+  },
+  "retries": 0
+}

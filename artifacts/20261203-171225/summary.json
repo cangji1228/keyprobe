@@ -1,0 +1,32 @@
+{
+  "total": 2,
+  "passed": 0,
+  "failed": 1,
+  "errors": 1,
+  "results": [
+    {
+      "device_id": "xiaomi",
+      "manufacturer": "xiaomi",
+      "case_id": "not-installed/search-following feed",
+      "status": "failed",
+      "message": "expected at least 1 natural results, got 0; expected app not found: 搜狐视频",
+      "results": [],
+      "artifacts": {
+        "screenshot": "artifacts/20261203-171225/xiaomi/not-installed/search-following feed/screen.png",
+        "page_source": "artifacts/20261203-171225/xiaomi/not-installed/search-following feed/page.xml"
+      }
+    },
+    {
+      "device_id": "vivo",
+      "manufacturer": "vivo",
+      "case_id": "not-installed/search-following feed",
+      "status": "error",
+      "message": "RuntimeError: error: device '10AG8E0AYL003KR' not found",
+      "results": [],
+      "artifacts": {
+        "screenshot": "artifacts/20261203-171225/vivo/not-installed/search-following feed/screen.png",
+        "page_source": "artifacts/20261203-171225/vivo/not-installed/search-following feed/page.xml"
+      }
+    }
+  ]
+}

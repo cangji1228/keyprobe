@@ -1,0 +1,12 @@
+{
+  "device_id": "vivo",
+  "manufacturer": "vivo",
+  "case_id": "not-installed/search-following feed",
+  "status": "error",
+  "message": "RuntimeError: error: device '10AG8E0AYL003KR' not found",
+  "results": [],
+  "artifacts": {
+    "screenshot": "artifacts/20261203-171225/vivo/not-installed/search-following feed/screen.png",
+    "page_source": "artifacts/20261203-171225/vivo/not-installed/search-following feed/page.xml"
+  }
+}

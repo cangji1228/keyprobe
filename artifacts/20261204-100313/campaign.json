@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-04",
+  "devices": [
+    {
+      "device_id": "samsung",
+      "status": "failed",
+      "phases": [
+        {
+          "phase": "connect",
+          "status": "passed",
+          "message": "已连接"
+        },
+        {
+          "phase": "precheck",
+          "status": "passed",
+          "message": "已安装"
+        },
+        {
+          "phase": "installed",
+          "status": "failed",
+          "message": "failed 截图未能判定",
+          "retries": 2,
+          "screenshot": "artifacts/20261204-100313/samsung/installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "uninstalled com.sohu.sohuvideo"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第2位",
+          "screenshot": "artifacts/20261204-100313/samsung/not-installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261204-100313/samsung/installed/search-following feed/screen.png",
+        "artifacts/20261204-100313/samsung/not-installed/search-following feed/screen.png"
+      ],
+      "order": [
+        "installed",
+        "not-installed"
+      ]
+    }
+  ],
+  "oaid": [],
+  "mail": [
+    {
+      "device_id": "-",
+      "action": "mail",
+      "status": "passed",
+      "message": "sent 2026-12-04渠道“关注流”测试结果",
+      "retries": 0
+    }
+  ]
+}

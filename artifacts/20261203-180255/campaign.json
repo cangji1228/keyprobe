@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-03",
+  "devices": [
+    {
+      "device_id": "samsung",
+      "status": "failed",
+      "phases": [
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "com.sohu.sohuvideo is not installed"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第2位",
+          "screenshot": "artifacts/20261203-180255/samsung/not-installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "install",
+          "status": "passed",
+          "message": "installed com.sohu.sohuvideo"
+        },
+        {
+          "phase": "installed",
+          "status": "failed",
+          "message": "failed 截图未能判定",
+          "screenshot": "artifacts/20261203-180255/samsung/installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-180255/samsung/not-installed/search-following feed/screen.png",
+        "artifacts/20261203-180255/samsung/installed/search-following feed/screen.png"
+      ]
+    },
+    {
+      "device_id": "xiaomi",
+      "status": "passed",
+      "phases": [
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "uninstalled com.sohu.sohuvideo"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-180255/xiaomi/not-installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "install",
+          "status": "passed",
+          "message": "installed com.sohu.sohuvideo"
+        },
+        {
+          "phase": "installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-180255/xiaomi/installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-180255/xiaomi/not-installed/search-following feed/screen.png",
+        "artifacts/20261203-180255/xiaomi/installed/search-following feed/screen.png"
+      ]
+    }
+  ],
+  "oaid": [],
+  "mail": [
+    {
+      "device_id": "-",
+      "action": "mail",
+      "status": "passed",
+      "message": "sent 2026-12-03渠道“关注流”测试结果"
+    }
+  ]
+}

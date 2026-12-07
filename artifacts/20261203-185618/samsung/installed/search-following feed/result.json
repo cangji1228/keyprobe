@@ -1,0 +1,45 @@
+{
+  "device_id": "samsung",
+  "manufacturer": "samsung",
+  "case_id": "installed/search-following feed",
+  "status": "failed",
+  "message": "expected app not found: 搜狐视频",
+  "results": [
+    {
+      "rank": 1,
+      "title": "我的文件",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 2,
+      "title": "百度极速版",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 3,
+      "title": "千问",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 4,
+      "title": "飞书",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 5,
+      "title": "瑞盈智汇",
+      "developer": "",
+      "sponsored": false
+    }
+  ],
+  "artifacts": {
+    "screenshot": "artifacts/20261203-185618/samsung/installed/search-following feed/screen.png",
+    "page_source": "artifacts/20261203-185618/samsung/installed/search-following feed/page.xml",
+    "vision": "absent"
+  },
+  "retries": 0
+}

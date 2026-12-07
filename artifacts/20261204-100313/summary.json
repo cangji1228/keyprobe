@@ -1,0 +1,103 @@
+{
+  "total": 2,
+  "passed": 1,
+  "failed": 1,
+  "errors": 0,
+  "results": [
+    {
+      "device_id": "samsung",
+      "manufacturer": "samsung",
+      "case_id": "installed/search-following feed",
+      "status": "failed",
+      "message": "截图未能判定",
+      "results": [
+        {
+          "rank": 1,
+          "title": "我的文件",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 2,
+          "title": "千问",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 3,
+          "title": "瑞盈智汇",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 4,
+          "title": "飞书",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 5,
+          "title": "广发证券开户",
+          "developer": "",
+          "sponsored": false
+        }
+      ],
+      "artifacts": {
+        "screenshot": "artifacts/20261204-100313/samsung/installed/search-following feed/screen.png",
+        "page_source": "artifacts/20261204-100313/samsung/installed/search-following feed/page.xml",
+        "vision": "图片模型超时"
+      },
+      "retries": 2
+    },
+    {
+      "device_id": "samsung",
+      "manufacturer": "samsung",
+      "case_id": "not-installed/search-following feed",
+      "status": "passed",
+      "message": "ok",
+      "results": [
+        {
+          "rank": 1,
+          "title": "我的文件",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 2,
+          "title": "搜狐视频",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 3,
+          "title": "千问",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 4,
+          "title": "快手极速版",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 5,
+          "title": "飞书",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 6,
+          "title": "瑞盈智汇",
+          "developer": "",
+          "sponsored": false
+        }
+      ],
+      "artifacts": {
+        "screenshot": "artifacts/20261204-100313/samsung/not-installed/search-following feed/screen.png",
+        "page_source": "artifacts/20261204-100313/samsung/not-installed/search-following feed/page.xml"
+      },
+      "retries": 0
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "device_id": "xiaomi",
+  "manufacturer": "xiaomi",
+  "case_id": "not-installed/search-following feed",
+  "status": "passed",
+  "message": "ok",
+  "results": [
+    {
+      "rank": 1,
+      "title": "搜狐视频-2026关注流国风盛典",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 2,
+      "title": "今日头条",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 3,
+      "title": "爱聊",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 4,
+      "title": "他趣-主动就有故事",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 5,
+      "title": "球侠客",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 6,
+      "title": "360清理大师",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 7,
+      "title": "知聊-视频聊天交友",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 8,
+      "title": "百度-AI智能搜索",
+      "developer": "",
+      "sponsored": false
+    },
+    {
+      "rank": 9,
+      "title": "附近寻欢",
+      "developer": "",
+      "sponsored": false
+    }
+  ],
+  "artifacts": {
+    "screenshot": "artifacts/20261203-180255/xiaomi/not-installed/search-following feed/screen.png",
+    "page_source": "artifacts/20261203-180255/xiaomi/not-installed/search-following feed/page.xml"
+  }
+}

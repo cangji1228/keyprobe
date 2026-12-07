@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-03",
+  "devices": [
+    {
+      "device_id": "samsung",
+      "status": "passed",
+      "phases": [
+        {
+          "phase": "connect",
+          "status": "passed",
+          "message": "已连接"
+        },
+        {
+          "phase": "precheck",
+          "status": "passed",
+          "message": "已安装"
+        },
+        {
+          "phase": "installed",
+          "status": "passed",
+          "message": "passed 不在首页",
+          "screenshot": "artifacts/20261203-190630/samsung/installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "uninstalled com.sohu.sohuvideo"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第2位",
+          "screenshot": "artifacts/20261203-190630/samsung/not-installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-190630/samsung/installed/search-following feed/screen.png",
+        "artifacts/20261203-190630/samsung/not-installed/search-following feed/screen.png"
+      ],
+      "order": [
+        "installed",
+        "not-installed"
+      ]
+    },
+    {
+      "device_id": "xiaomi",
+      "status": "passed",
+      "phases": [
+        {
+          "phase": "connect",
+          "status": "passed",
+          "message": "已连接"
+        },
+        {
+          "phase": "precheck",
+          "status": "passed",
+          "message": "未安装"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-190630/xiaomi/not-installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "install",
+          "status": "passed",
+          "message": "installed com.sohu.sohuvideo"
+        },
+        {
+          "phase": "installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-190630/xiaomi/installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-190630/xiaomi/not-installed/search-following feed/screen.png",
+        "artifacts/20261203-190630/xiaomi/installed/search-following feed/screen.png"
+      ],
+      "order": [
+        "not-installed",
+        "installed"
+      ]
+    }
+  ],
+  "oaid": [],
+  "mail": [
+    {
+      "device_id": "-",
+      "action": "mail",
+      "status": "passed",
+      "message": "sent 2026-12-03渠道“关注流”测试结果",
+      "retries": 0
+    }
+  ]
+}

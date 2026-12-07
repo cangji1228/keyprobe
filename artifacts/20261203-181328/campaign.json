@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-03",
+  "devices": [
+    {
+      "device_id": "samsung",
+      "status": "failed",
+      "phases": [
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "uninstalled com.sohu.sohuvideo"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第2位",
+          "screenshot": "artifacts/20261203-181328/samsung/not-installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "install",
+          "status": "failed",
+          "message": "com.sohu.sohuvideo was not installed within 300s"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-181328/samsung/not-installed/search-following feed/screen.png"
+      ]
+    },
+    {
+      "device_id": "xiaomi",
+      "status": "passed",
+      "phases": [
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "uninstalled com.sohu.sohuvideo"
+        },
+        {
+          "phase": "not-installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-181328/xiaomi/not-installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "install",
+          "status": "passed",
+          "message": "installed com.sohu.sohuvideo"
+        },
+        {
+          "phase": "installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-181328/xiaomi/installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-181328/xiaomi/not-installed/search-following feed/screen.png",
+        "artifacts/20261203-181328/xiaomi/installed/search-following feed/screen.png"
+      ]
+    }
+  ],
+  "oaid": [],
+  "mail": [
+    {
+      "device_id": "-",
+      "action": "mail",
+      "status": "passed",
+      "message": "sent 2026-12-03渠道“关注流”测试结果"
+    }
+  ]
+}

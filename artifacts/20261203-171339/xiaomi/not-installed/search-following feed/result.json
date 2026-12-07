@@ -1,0 +1,12 @@
+{
+  "device_id": "xiaomi",
+  "manufacturer": "xiaomi",
+  "case_id": "not-installed/search-following feed",
+  "status": "failed",
+  "message": "expected at least 1 natural results, got 0; expected app not found: 搜狐视频",
+  "results": [],
+  "artifacts": {
+    "screenshot": "artifacts/20261203-171339/xiaomi/not-installed/search-following feed/screen.png",
+    "page_source": "artifacts/20261203-171339/xiaomi/not-installed/search-following feed/page.xml"
+  }
+}

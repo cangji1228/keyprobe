@@ -1,0 +1,87 @@
+{
+  "total": 2,
+  "passed": 1,
+  "failed": 0,
+  "errors": 1,
+  "results": [
+    {
+      "device_id": "xiaomi",
+      "manufacturer": "xiaomi",
+      "case_id": "not-installed/search-following feed",
+      "status": "error",
+      "message": "WebDriverException: Message: Could not proxy command to the remote server. Original error: socket hang up\nStacktrace:\nUnknownError: Could not proxy command to the remote server. Original error: socket hang up\n    at ProxyRequestError.getActualError (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/errors.js:535:16)\n    at UIA2Proxy.command (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/wd-proxy/proxy.js:251:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async AndroidUiautomator2Driver.doFindElementOrEls (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/build/lib/commands/find.js:22:13)\n    at async doFind (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:19:23)\n    at async wrappedCondFn (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/timeout.js:159:16)\n    at async waitForCondition (file:///usr/local/lib/node_modules/appium/node_modules/asyncbox/build/lib/time/wait-for-condition.js:29:24)\n    at async AndroidUiautomator2Driver.implicitWaitForCondition (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/timeout.js:161:12)\n    at async AndroidUiautomator2Driver.findElOrEls (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:40:9)\n    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)",
+      "results": [],
+      "artifacts": {
+        "screenshot": "artifacts/20261203-174647/xiaomi/not-installed/search-following feed/screen.png",
+        "page_source": "artifacts/20261203-174647/xiaomi/not-installed/search-following feed/page.xml"
+      }
+    },
+    {
+      "device_id": "xiaomi",
+      "manufacturer": "xiaomi",
+      "case_id": "installed/search-following feed",
+      "status": "passed",
+      "message": "ok",
+      "results": [
+        {
+          "rank": 1,
+          "title": "搜狐视频-2026关注流国风盛典",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 2,
+          "title": "今日头条",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 3,
+          "title": "爱奇艺极速版-两京十五日独播",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 4,
+          "title": "360清理大师",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 5,
+          "title": "百度-AI智能搜索",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 6,
+          "title": "他趣-主动就有故事",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 7,
+          "title": "知聊-视频聊天交友",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 8,
+          "title": "爱聊",
+          "developer": "",
+          "sponsored": false
+        },
+        {
+          "rank": 9,
+          "title": "番茄畅听",
+          "developer": "",
+          "sponsored": false
+        }
+      ],
+      "artifacts": {
+        "screenshot": "artifacts/20261203-174647/xiaomi/installed/search-following feed/screen.png",
+        "page_source": "artifacts/20261203-174647/xiaomi/installed/search-following feed/page.xml"
+      }
+    }
+  ]
+}

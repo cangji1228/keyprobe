@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-03",
+  "devices": [
+    {
+      "device_id": "samsung",
+      "status": "error",
+      "phases": [
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "com.sohu.sohuvideo is not installed"
+        },
+        {
+          "phase": "error",
+          "status": "error",
+          "message": "KeyError: 'No store profile for manufacturer: samsung'"
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "device_id": "xiaomi",
+      "status": "error",
+      "phases": [
+        {
+          "phase": "uninstall",
+          "status": "passed",
+          "message": "com.sohu.sohuvideo is not installed"
+        },
+        {
+          "phase": "not-installed",
+          "status": "error",
+          "message": "error WebDriverException: Message: Could not proxy command to the remote server. Original error: socket hang up\nStacktrace:\nUnknownError: Could not proxy command to the remote server. Original error: socket hang up\n    at ProxyRequestError.getActualError (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/protocol/errors.js:535:16)\n    at UIA2Proxy.command (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/wd-proxy/proxy.js:251:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async AndroidUiautomator2Driver.doFindElementOrEls (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/build/lib/commands/find.js:22:13)\n    at async doFind (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:19:23)\n    at async wrappedCondFn (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/timeout.js:159:16)\n    at async waitForCondition (file:///usr/local/lib/node_modules/appium/node_modules/asyncbox/build/lib/time/wait-for-condition.js:29:24)\n    at async AndroidUiautomator2Driver.implicitWaitForCondition (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/timeout.js:161:12)\n    at async AndroidUiautomator2Driver.findElOrEls (file:///Users/linson/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:40:9)\n    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///usr/local/lib/node_modules/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)",
+          "screenshot": "artifacts/20261203-174647/xiaomi/not-installed/search-following feed/screen.png"
+        },
+        {
+          "phase": "install",
+          "status": "passed",
+          "message": "installed com.sohu.sohuvideo"
+        },
+        {
+          "phase": "installed",
+          "status": "passed",
+          "message": "passed 首页第1位",
+          "screenshot": "artifacts/20261203-174647/xiaomi/installed/search-following feed/screen.png"
+        }
+      ],
+      "screenshots": [
+        "artifacts/20261203-174647/xiaomi/not-installed/search-following feed/screen.png",
+        "artifacts/20261203-174647/xiaomi/installed/search-following feed/screen.png"
+      ]
+    }
+  ],
+  "oaid": [],
+  "mail": [
+    {
+      "device_id": "-",
+      "action": "mail",
+      "status": "passed",
+      "message": "sent 2026-12-03渠道“关注流”测试结果"
+    }
+  ]
+}

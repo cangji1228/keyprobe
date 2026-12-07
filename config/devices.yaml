@@ -1,0 +1,26 @@
+max_workers: 5
+devices:
+  - id: samsung
+    manufacturer: samsung
+    udid: R5CTA0V903P
+    appium_url: http://127.0.0.1:4723
+    platform_version: "16"
+  - id: xiaomi
+    manufacturer: xiaomi
+    udid: b416aa5e
+    appium_url: http://127.0.0.1:4723
+    platform_version: "16"
+    # HyperOS 拒绝 adb install -g。io.appium.settings 已用不带 -g 的方式装好，会话里不再重装。
+    capabilities:
+      skipSettingsAppReinstall: true
+      skipUnlock: true
+  # - id: oppo-find-cn
+  #   manufacturer: oppo
+  #   udid: REPLACE_WITH_ADB_SERIAL
+  #   appium_url: http://mcloud.internal:4727
+  #   platform_version: "15"
+  # - id: vivo
+  #   manufacturer: vivo
+  #   udid: 10AG8E0AYL003KR
+  #   appium_url: http://127.0.0.1:4723
+  #   platform_version: "16"

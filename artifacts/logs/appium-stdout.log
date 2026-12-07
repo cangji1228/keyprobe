@@ -1,0 +1,15 @@
+2026-12-03 17:51:37:420 - [38;5;112m[Appium][0m Welcome to Appium v4.0.2
+2026-12-03 17:51:37:423 - [38;5;112m[Appium][0m Non-default server args:
+2026-12-03 17:51:37:423 - [38;5;112m[Appium][0m { address: [32m'127.0.0.1'[39m, localTimezone: [33mtrue[39m, loglevel: [32m'debug'[39m, logTimestamp: [33mtrue[39m }
+2026-12-03 17:51:37:424 - [38;5;112m[Appium][0m The autodetected Appium home path: /Users/linson/.appium
+2026-12-03 17:51:37:424 - [38;5;112m[Appium][0m Attempting to load driver uiautomator2...
+2026-12-03 17:51:37:426 - [38;5;112m[Appium][0m Requiring driver at /Users/linson/.appium/node_modules/appium-uiautomator2-driver/build/lib/index.js
+2026-12-03 17:51:37:759 - [38;5;112m[Appium][0m AndroidUiautomator2Driver has been successfully loaded in 0.335s
+2026-12-03 17:51:37:788 - [38;5;86m[HTTP][0m Appium REST http interface listener started on http://127.0.0.1:4723
+2026-12-03 17:51:37:788 - [38;5;112m[Appium][0m Available drivers:
+2026-12-03 17:51:37:788 - [38;5;112m[Appium][0m   - uiautomator2@10.4.1 (automationName 'UiAutomator2')
+2026-12-03 17:51:37:789 - [38;5;112m[Appium][0m No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
+2026-12-03 17:51:38:748 - [38;5;86m[HTTP][0m --> GET /status 
+2026-12-03 17:51:38:749 - [38;5;214m[AppiumDriver@1276][0m Calling AppiumDriver.getStatus() with args: []
+2026-12-03 17:51:38:750 - [38;5;214m[AppiumDriver@1276][0m Responding to client with driver.getStatus() result: {"ready":true,"message":"The server is ready to accept new connections","build":{"version":"4.0.2"}}
+2026-12-03 17:51:38:753 - [38;5;86m[HTTP][0m <-- GET /status 200 4 ms - 110
