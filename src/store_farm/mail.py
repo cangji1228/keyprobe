@@ -51,10 +51,14 @@ def oaid_subject(day: str) -> str:
     return f"{day} OAID 重置结果"
 
 
-def result_outcome(passed: list[str], failed: list[str]) -> str:
-    if not failed and passed:
+def result_outcome(passed: list[str], failed: list[str], errors: list[str] | None = None) -> str:
+    error_count = len(errors or [])
+    if not failed and not error_count and passed:
         return "全部通过"
-    return f"通过{len(passed)} 个，失败{len(failed)} 个"
+    text = f"通过{len(passed)} 个，失败{len(failed)} 个"
+    if error_count:
+        text += f"，错误{error_count} 个"
+    return text
 
 
 def device_result_line(
@@ -66,6 +70,7 @@ def device_result_line(
     reason: str = "",
     retries: int = 0,
     on_homepage: bool = True,
+    outcome: str = "failed",
 ) -> str:
     name = f"“{app_title}”"
     if ok and not on_homepage:
@@ -74,12 +79,14 @@ def device_result_line(
         body = f"通过，{name} 在首页第 {rank} 位。"
     elif ok:
         body = f"通过，{name} 在首页。"
+    elif outcome == "error":
+        body = f"错误，{reason}" if reason else "错误。"
     elif reason:
         body = f"失败，{reason}"
     else:
         body = f"失败，{name} 不在首页。"
     if not ok and retries > 0:
-        clause = f"重试{retries}次，均失败"
+        clause = f"重试{retries}次，{'均出错' if outcome == 'error' else '均失败'}"
         body = body[:-1] + f"，{clause}。" if body.endswith("。") else f"{body}，{clause}"
     head = f"{device_id} {phase}".strip()
     return f"{head}：{body}" if phase else f"{device_id} {body}"
@@ -103,10 +110,11 @@ def result_markdown(
     images: list[Path],
     output: Path | None = None,
     details: list[str] | None = None,
+    errors: list[str] | None = None,
 ) -> str:
     lines = [
         f"日期： {day}",
-        f"测试结果： {result_outcome(passed, failed)}",
+        f"测试结果： {result_outcome(passed, failed, errors)}",
     ]
     for index, detail in enumerate(details or [], start=1):
         lines.append(f"{index}. {detail}")
@@ -149,7 +157,7 @@ def _html(body: str, images: list[Path], output: Path | None) -> str:
         if not line.strip() or line.startswith("!["):
             continue
         text = html.escape(line)
-        if "失败，" in line:
+        if "失败，" in line or "错误，" in line:
             paragraphs.append(f'<p style="color:#d32f2f">{text}</p>')
         elif "通过，" in line and "不在首页" in line:
             paragraphs.append(f'<p style="color:#ef6c00">{text}</p>')

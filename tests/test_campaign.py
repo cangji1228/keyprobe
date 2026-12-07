@@ -147,6 +147,75 @@ def test_verify_runs_both_phases_then_mail_then_oaid(tmp_path: Path, monkeypatch
     assert summary["devices"][0]["order"] == ["not-installed", "installed"]
 
 
+def test_install_error_is_counted_apart_from_a_failed_search(tmp_path: Path):
+    def search(device, case, stores_path, output, phase):
+        return CaseResult(device.id, device.manufacturer, case.id, "failed", "expected app not found: 搜狐视频")
+
+    code = run_campaign(
+        [devices()[1]],
+        [case()],
+        campaign(),
+        "stores.yaml",
+        tmp_path,
+        profiles(),
+        MailConfig(),
+        today="2026-12-03",
+        search=search,
+        install=lambda *args: ActionResult("vivo", "install", "error", "RuntimeError: search entry not on screen"),
+        uninstall=lambda *args: ActionResult("vivo", "uninstall", "passed", "absent"),
+        notify=lambda *args, **kwargs: ActionResult("-", "mail", "skipped", "mail is not configured"),
+        installed_check=lambda udid, package: False,
+        connected_check=lambda udid: True,
+    )
+
+    summary = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
+    campaign_report = json.loads((tmp_path / "campaign.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "mail-report.md").read_text(encoding="utf-8")
+    assert code == 1
+    assert campaign_report["devices"][0]["status"] == "error"
+    assert summary["passed"] == 0
+    assert summary["failed"] == 1
+    assert summary["errors"] == 1
+    assert summary["total"] == 2
+    assert summary["results"][0]["status"] == "failed"
+    assert summary["results"][1]["status"] == "error"
+    assert "测试结果： 通过0 个，失败1 个，错误1 个" in report
+    assert "vivo 未安装：失败，“搜狐视频” 不在首页，重试2次，均失败" in report
+    assert "vivo 已安装：错误，安装未完成，未再次搜索，重试2次，均出错" in report
+
+
+def test_search_error_is_not_reported_as_a_homepage_miss(tmp_path: Path):
+    def search(device, case, stores_path, output, phase):
+        return CaseResult(device.id, device.manufacturer, case.id, "error", "RuntimeError: device '10AG8E0AYL003KR' not found")
+
+    code = run_campaign(
+        [devices()[1]],
+        [case()],
+        campaign(),
+        "stores.yaml",
+        tmp_path,
+        profiles(),
+        MailConfig(),
+        today="2026-12-03",
+        search=search,
+        install=lambda *args: ActionResult("vivo", "install", "failed", "timed out"),
+        uninstall=lambda *args: ActionResult("vivo", "uninstall", "passed", "absent"),
+        notify=lambda *args, **kwargs: ActionResult("-", "mail", "skipped", "mail is not configured"),
+        installed_check=lambda udid, package: False,
+        connected_check=lambda udid: True,
+    )
+
+    summary = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "mail-report.md").read_text(encoding="utf-8")
+    assert code == 1
+    assert summary["failed"] == 0
+    assert summary["errors"] == 1
+    assert summary["results"][0]["status"] == "error"
+    assert "测试结果： 通过0 个，失败1 个，错误1 个" in report
+    assert "vivo 未安装：错误，手机连接失败，请手动连接手机后测试，重试2次，均出错" in report
+    assert "不在首页" not in report
+
+
 def test_install_failure_skips_the_installed_search(tmp_path: Path):
     log = []
 
@@ -303,7 +372,7 @@ def test_installed_phone_checks_installed_before_uninstalling(tmp_path: Path):
     assert "重试" not in report
 
 
-def test_disconnected_phone_asks_to_connect_and_does_not_say_missing_from_homepage(tmp_path: Path):
+def test_disconnected_phone_is_recorded_as_not_attached(tmp_path: Path):
     def search(*args, **kwargs):
         raise AssertionError("offline phone should not be searched")
 
@@ -323,11 +392,63 @@ def test_disconnected_phone_asks_to_connect_and_does_not_say_missing_from_homepa
         connected_check=lambda udid: False,
     )
 
-    assert code == 1
+    assert code == 0
     report = (tmp_path / "mail-report.md").read_text(encoding="utf-8")
-    assert "1. xiaomi 未安装：失败，手机连接失败，请手动连接手机后测试，重试2次，均失败" in report
-    assert "2. xiaomi 已安装：失败，手机连接失败，请手动连接手机后测试，重试2次，均失败" in report
+    saved = json.loads((tmp_path / "campaign.json").read_text(encoding="utf-8"))
+    assert "1. xiaomi 未接入" in report
+    assert "失败，" not in report
+    assert "错误，" not in report
     assert "不在首页" not in report
+    assert saved["devices"][0]["status"] == "未接入"
+    assert saved["devices"][0]["phases"] == []
+
+
+def test_only_configured_and_connected_phones_run(tmp_path: Path):
+    searched = []
+
+    def search(device, case, stores_path, output, phase):
+        searched.append(f"{device.id}:{phase}")
+        folder = output / device.id / phase / case.id
+        folder.mkdir(parents=True, exist_ok=True)
+        shot = folder / "screen.png"
+        Image.new("RGB", (80, 40), "white").save(shot)
+        return CaseResult(
+            device.id,
+            device.manufacturer,
+            case.id,
+            "passed",
+            "ok",
+            [{"rank": 1, "title": "搜狐视频", "developer": "", "sponsored": False}],
+            {"screenshot": str(shot)},
+        )
+
+    code = run_campaign(
+        devices(),
+        [case()],
+        campaign(),
+        "stores.yaml",
+        tmp_path,
+        profiles(),
+        MailConfig(),
+        today="2026-12-07",
+        search=search,
+        install=lambda *args: ActionResult("xiaomi", "install", "passed", "installed"),
+        uninstall=lambda *args: ActionResult("xiaomi", "uninstall", "passed", "absent"),
+        notify=lambda *args, **kwargs: ActionResult("-", "mail", "skipped", "mail is not configured"),
+        installed_check=lambda udid, package: False,
+        connected_check=lambda udid: udid == "SERIAL1",
+        list_connected=lambda: {"SERIAL1", "UNLISTED"},
+    )
+
+    report = (tmp_path / "mail-report.md").read_text(encoding="utf-8")
+    saved = json.loads((tmp_path / "campaign.json").read_text(encoding="utf-8"))
+    assert code == 0
+    assert searched == ["xiaomi:not-installed", "xiaomi:installed"]
+    assert "vivo 未接入" in report
+    assert "失败" not in report
+    assert "错误" not in report
+    assert saved["unlisted"] == ["UNLISTED"]
+    assert saved["devices"][-1] == {"device_id": "vivo", "status": "未接入", "phases": [], "screenshots": []}
 
 
 def test_verify_command_selects_the_requested_device(monkeypatch, tmp_path: Path):

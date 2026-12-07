@@ -1,19 +1,24 @@
 from __future__ import annotations
 
 import argparse
+import re
+import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
-from .campaign import run_campaign
 from .config import load_campaign, load_cases, load_devices, select_devices
-from .device_ops import factory_reset_usb, uninstall_remote, validate_package
+from .campaign import partition_devices, record_device_mismatch, run_campaign
+from .device_ops import connected_serials, factory_reset_usb, uninstall_remote, validate_package
 from .mail import load_mail
 from .models import ActionResult
 from .oaid import load_oaid_profiles, reset_oaid
 from .report import write_report
 from .runner import run_case, write_result
+
+ARTIFACT_KEEP_DAYS = 30
+_RUN_DIR = re.compile(r"^\d{8}-\d{6}$")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -75,17 +80,23 @@ def run_search(args: argparse.Namespace) -> int:
     cases = load_cases(args.cases)
     output = Path(args.output) / datetime.now().strftime("%Y%m%d-%H%M%S")
     output.mkdir(parents=True)
-    jobs = [(device, case) for device in devices for case in cases]
-    results = []
-    with ThreadPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
-        futures = [pool.submit(run_case, device, case, args.stores, output) for device, case in jobs]
-        for future in as_completed(futures):
-            result = future.result()
-            write_result(result, output)
-            results.append(result)
-            print(f"{result.device_id} / {result.case_id}: {result.status}")
-    write_report(results, output)
-    return 0 if all(item.status == "passed" for item in results) else 1
+    devices, absent, extra = partition_devices(devices, connected_serials())
+    record_device_mismatch(absent, extra)
+    try:
+        jobs = [(device, case) for device in devices for case in cases]
+        results = []
+        if jobs:
+            with ThreadPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
+                futures = [pool.submit(run_case, device, case, args.stores, output) for device, case in jobs]
+                for future in as_completed(futures):
+                    result = future.result()
+                    write_result(result, output)
+                    results.append(result)
+                    print(f"{result.device_id} / {result.case_id}: {result.status}")
+        write_report(results, output)
+        return 0 if all(item.status == "passed" for item in results) else 1
+    finally:
+        prune_old_artifacts(output.parent, keep=output)
 
 
 def reset_devices(args: argparse.Namespace) -> int:
@@ -116,16 +127,54 @@ def verify_devices(args: argparse.Namespace) -> int:
         return 2
     output = Path(args.output) / datetime.now().strftime("%Y%m%d-%H%M%S")
     output.mkdir(parents=True)
-    return run_campaign(
-        devices,
-        cases,
-        campaign,
-        args.stores,
-        output,
-        profiles,
-        load_mail(args.mail),
-        workers=workers,
-    )
+    try:
+        return run_campaign(
+            devices,
+            cases,
+            campaign,
+            args.stores,
+            output,
+            profiles,
+            load_mail(args.mail),
+            workers=workers,
+            list_connected=connected_serials,
+        )
+    finally:
+        prune_old_artifacts(output.parent, keep=output)
+
+
+def prune_old_artifacts(root: Path, keep: Path | None = None, now: datetime | None = None, keep_days: int = ARTIFACT_KEEP_DAYS) -> list[Path]:
+    """Delete entries in the artifacts root that are older than keep_days. The run just written is kept."""
+    root = Path(root)
+    if not root.is_dir():
+        return []
+    moment = now or datetime.now()
+    cutoff = moment - timedelta(days=keep_days)
+    kept = keep.resolve() if keep is not None else None
+    removed = []
+    for child in sorted(root.iterdir(), key=lambda item: item.name):
+        if kept is not None and child.resolve() == kept:
+            continue
+        if not _older_than(child, cutoff):
+            continue
+        _remove_entry(child)
+        removed.append(child)
+        print(f"removed {child} (older than {keep_days} days)")
+    return removed
+
+
+def _older_than(path: Path, cutoff: datetime) -> bool:
+    if _RUN_DIR.match(path.name):
+        stamp = datetime.strptime(path.name, "%Y%m%d-%H%M%S")
+        return stamp <= cutoff
+    return datetime.fromtimestamp(path.lstat().st_mtime) <= cutoff
+
+
+def _remove_entry(path: Path) -> None:
+    if path.is_symlink() or not path.is_dir():
+        path.unlink()
+        return
+    shutil.rmtree(path)
 
 
 def reset_oaid_devices(args: argparse.Namespace) -> int:

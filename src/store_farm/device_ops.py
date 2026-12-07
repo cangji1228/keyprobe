@@ -121,13 +121,18 @@ def open_session(device: Device):
     return webdriver.Remote(device.appium_url, options=session_options(device))
 
 
-def device_connected(udid: str, runner=run_command) -> bool:
+def connected_serials(runner=run_command) -> set[str]:
     result = runner(["adb", "devices"])
+    found = set()
     for line in result.stdout.splitlines():
         parts = line.split()
-        if len(parts) >= 2 and parts[0] == udid and parts[1] == "device":
-            return True
-    return False
+        if len(parts) >= 2 and parts[1] == "device":
+            found.add(parts[0])
+    return found
+
+
+def device_connected(udid: str, runner=run_command) -> bool:
+    return udid in connected_serials(runner)
 
 
 def package_installed(udid: str, package: str, runner=run_command) -> bool:

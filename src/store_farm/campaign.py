@@ -22,6 +22,7 @@ from .watermark import apply_watermark
 
 RETRY_TIMES = 2
 OFFLINE_REASON = "手机连接失败，请手动连接手机后测试"
+ABSENT_LABEL = "未接入"
 
 
 def run_campaign(
@@ -42,8 +43,16 @@ def run_campaign(
     judge=judge_image,
     installed_check=package_installed,
     connected_check=device_connected,
+    list_connected=None,
 ) -> int:
     day = today or datetime.now().strftime("%Y-%m-%d")
+    if list_connected is None:
+        online = {device.udid for device in devices if connected_check(device.udid)}
+    else:
+        online = set(list_connected())
+    ready, absent, extra = partition_devices(devices, online)
+    record_device_mismatch(absent, extra)
+    devices = ready
     order = [item.id for item in devices]
 
     def one(device: Device) -> dict:
@@ -60,16 +69,22 @@ def run_campaign(
             for future in as_completed(futures):
                 reports.append(future.result())
         reports.sort(key=lambda item: order.index(item["device_id"]))
-    case_results = [result for report in reports for result in report["case_results"]]
+    makers = {item.id: item.manufacturer for item in devices}
+    case_results = []
+    for report in reports:
+        case_results.extend(report["case_results"])
+        case_results.extend(_phase_errors(report, makers.get(report["device_id"], "")))
     if case_results:
         write_report(case_results, output)
     shots = [Path(shot) for report in reports for shot in report["screenshots"]]
     keyword = cases[0].keyword if cases else "关注流"
     verdicts = [verdict for report in reports for verdict in _scenario_lines(report, campaign.app_title)]
-    passed = [device_id for device_id, _, ok in verdicts if ok]
-    failed = [device_id for device_id, _, ok in verdicts if not ok]
+    passed = [device_id for device_id, _, status in verdicts if status == "passed"]
+    failed = [device_id for device_id, _, status in verdicts if status == "failed"]
+    errors = [device_id for device_id, _, status in verdicts if status == "error"]
     details = [line for _, line, _ in verdicts]
-    report_body = result_markdown(day, passed, failed, shots, output, details)
+    details.extend(f"{device.id} {ABSENT_LABEL}" for device in absent)
+    report_body = result_markdown(day, passed, failed, shots, output, details, errors)
     (output / "mail-report.md").write_text(report_body, encoding="utf-8")
     notifications = [notify(mail, result_subject(day, keyword), report_body, shots, output)]
     # 暂不重置 OAID，也不发 OAID 结果邮件。
@@ -92,17 +107,34 @@ def run_campaign(
     oaid_results = []
     summary = {
         "date": day,
-        "devices": [{key: value for key, value in item.items() if key != "case_results"} for item in reports],
+        "devices": [{key: value for key, value in item.items() if key != "case_results"} for item in reports]
+        + [{"device_id": device.id, "status": ABSENT_LABEL, "phases": [], "screenshots": []} for device in absent],
+        "unlisted": extra,
         "oaid": [item.as_dict() for item in oaid_results],
         "mail": [item.as_dict() for item in notifications],
     }
     (output / "campaign.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     for item in notifications:
         print(f"mail / {item.device_id}: {item.status} {item.message}")
-    store_ok = bool(verdicts) and all(ok for _, _, ok in verdicts)
+    store_ok = all(status == "passed" for _, _, status in verdicts)
     # oaid_ok = bool(oaid_results) and all(item.status == "passed" for item in oaid_results)
     notify_ok = all(item.status in {"passed", "skipped"} for item in notifications)
     return 0 if store_ok and notify_ok else 1
+
+
+def partition_devices(devices: list[Device], online: set[str]) -> tuple[list[Device], list[Device], list[str]]:
+    known = {device.udid for device in devices}
+    ready = [device for device in devices if device.udid in online]
+    absent = [device for device in devices if device.udid not in online]
+    extra = sorted(serial for serial in online if serial not in known)
+    return ready, absent, extra
+
+
+def record_device_mismatch(absent: list[Device], extra: list[str]) -> None:
+    for device in absent:
+        print(f"{device.id} / connect: {ABSENT_LABEL}")
+    for serial in extra:
+        print(f"{serial} / connect: 已连接但不在设备配置中，已跳过")
 
 
 def _run_device(device, cases, campaign, stores_path, output, day, search, install, uninstall, judge, installed_check, connected_check) -> dict:
@@ -232,8 +264,9 @@ def _scenario_lines(report: dict, title: str) -> list[tuple[str, str, bool]]:
     order = report.get("order") or ["not-installed", "installed"]
     if _phase_status(report, "connect") not in {None, "passed"}:
         retries = _phase_retries(report, "connect")
+        outcome = _outcome(_phase_status(report, "connect"))
         return [
-            (device_id, device_result_line(device_id, title, False, phase="未安装" if phase == "not-installed" else "已安装", reason=OFFLINE_REASON, retries=retries), False)
+            _negative(device_id, title, "未安装" if phase == "not-installed" else "已安装", OFFLINE_REASON, retries, outcome)
             for phase in order
         ]
     lines = []
@@ -243,7 +276,7 @@ def _scenario_lines(report: dict, title: str) -> list[tuple[str, str, bool]]:
             if found is None:
                 skipped = _phase_status(report, "uninstall") not in {None, "passed"}
                 reason = OFFLINE_REASON if _offline(_phase_message(report, "uninstall")) else ("卸载未完成，未测试未安装" if skipped else "未搜索")
-                lines.append((device_id, device_result_line(device_id, title, False, phase="未安装", reason=reason, retries=_phase_retries(report, "uninstall")), False))
+                lines.append(_negative(device_id, title, "未安装", reason, _phase_retries(report, "uninstall"), _outcome(_phase_status(report, "uninstall"))))
             else:
                 lines.append(_search_line(device_id, "未安装", title, found))
         else:
@@ -251,7 +284,7 @@ def _scenario_lines(report: dict, title: str) -> list[tuple[str, str, bool]]:
             if found is None:
                 install_message = _phase_message(report, "install")
                 reason = OFFLINE_REASON if _offline(install_message) else "安装未完成，未再次搜索"
-                lines.append((device_id, device_result_line(device_id, title, False, phase="已安装", reason=reason, retries=_phase_retries(report, "install")), False))
+                lines.append(_negative(device_id, title, "已安装", reason, _phase_retries(report, "install"), _outcome(_phase_status(report, "install"))))
             else:
                 lines.append(_search_line(device_id, "已安装", title, found))
     return lines
@@ -264,21 +297,44 @@ def _case_for(report: dict, phase: str) -> CaseResult | None:
     return None
 
 
-def _search_line(device_id: str, phase: str, title: str, result: CaseResult | None) -> tuple[str, str, bool]:
+def _negative(device_id: str, title: str, phase: str, reason: str, retries: int, outcome: str) -> tuple[str, str, str]:
+    return device_id, device_result_line(device_id, title, False, phase=phase, reason=reason, retries=retries, outcome=outcome), outcome
+
+
+def _outcome(status: str | None) -> str:
+    return "error" if status == "error" else "failed"
+
+
+def _search_line(device_id: str, phase: str, title: str, result: CaseResult | None) -> tuple[str, str, str]:
     if result is None:
-        return device_id, device_result_line(device_id, title, False, phase=phase, reason="未搜索"), False
+        return _negative(device_id, title, phase, "未搜索", 0, "failed")
+    outcome = _outcome(result.status)
     if _offline(result.message):
-        return device_id, device_result_line(device_id, title, False, phase=phase, reason=OFFLINE_REASON, retries=result.retries), False
+        return _negative(device_id, title, phase, OFFLINE_REASON, result.retries, outcome)
     if "未打开应用市场" in result.message:
-        return device_id, device_result_line(device_id, title, False, phase=phase, reason="未打开应用市场", retries=result.retries), False
+        return _negative(device_id, title, phase, "未打开应用市场", result.retries, outcome)
     if "截图未能判定" in result.message:
-        return device_id, device_result_line(device_id, title, False, phase=phase, reason="截图未能判定", retries=result.retries), False
+        return _negative(device_id, title, phase, "截图未能判定", result.retries, outcome)
     if result.status == "passed" and result.message == "不在首页":
-        return device_id, device_result_line(device_id, title, True, phase=phase, on_homepage=False), True
+        return device_id, device_result_line(device_id, title, True, phase=phase, on_homepage=False), "passed"
     if result.status == "passed":
         rank = next((row["rank"] for row in result.results if title.casefold() in str(row.get("title", "")).casefold()), None)
-        return device_id, device_result_line(device_id, title, True, rank, phase), True
-    return device_id, device_result_line(device_id, title, False, phase=phase, retries=result.retries), False
+        return device_id, device_result_line(device_id, title, True, rank, phase), "passed"
+    if result.status == "error":
+        return _negative(device_id, title, phase, result.message, result.retries, "error")
+    return _negative(device_id, title, phase, "", result.retries, "failed")
+
+
+def _phase_errors(report: dict, manufacturer: str) -> list[CaseResult]:
+    extras = []
+    for phase in report.get("phases", []):
+        if phase.get("status") != "error":
+            continue
+        name = str(phase.get("phase") or "error")
+        if name in {"not-installed", "installed"}:
+            continue
+        extras.append(CaseResult(report["device_id"], manufacturer, name, "error", str(phase.get("message") or "")))
+    return extras
 
 
 def _installed_off_homepage(result: CaseResult) -> bool:

@@ -160,6 +160,17 @@ def test_remove_app_false_is_a_failure():
     assert result.status == "failed"
 
 
+def test_connected_serials_keeps_only_ready_devices():
+    from store_farm.device_ops import connected_serials
+
+    def runner(args, timeout=180):
+        assert args == ["adb", "devices"]
+        text = "List of devices attached\nSERIAL1\tdevice\nSERIAL2\tunauthorized\nSERIAL3\toffline\n"
+        return CommandResult(args, 0, text, "")
+
+    assert connected_serials(runner) == {"SERIAL1"}
+
+
 def test_adb_uninstall_treats_missing_package_as_done():
     from store_farm.device_ops import uninstall_package
 

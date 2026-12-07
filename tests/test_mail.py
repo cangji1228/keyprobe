@@ -30,6 +30,10 @@ def test_all_passed_markdown_names_every_channel():
     assert "2. xiaomi 未安装：失败，未打开应用市场" in body
     assert result_outcome([], ["xiaomi", "vivo"]) == "通过0 个，失败2 个"
     assert result_outcome(["xiaomi", "vivo"], []) == "全部通过"
+    assert result_outcome([], ["xiaomi"], ["vivo"]) == "通过0 个，失败1 个，错误1 个"
+    error_line = device_result_line("vivo", "搜狐视频", False, phase="未安装", reason="RuntimeError: device not found", outcome="error")
+    assert error_line == "vivo 未安装：错误，RuntimeError: device not found"
+    assert "失败" not in error_line
 
 
 def test_message_shows_the_screenshots_inline(tmp_path: Path):
